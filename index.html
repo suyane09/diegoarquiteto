@@ -252,6 +252,13 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
 nav.fixed-nav .links a{color:#fff;opacity:1}
 nav.fixed-nav:not(.scrolled){background:linear-gradient(135deg,rgba(49,79,96,.94),rgba(35,77,99,.93))}
 @media(max-width:700px){.legal-links{gap:12px}.legal-dialog{max-height:85dvh}}
+
+/* Assinatura de desenvolvimento */
+.orbit-credit{width:100%;border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 9px;color:#555249;font-size:12px;text-align:center}
+.orbit-credit a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);text-decoration:none;transition:color .2s}
+.orbit-credit a:hover{color:var(--wood);text-decoration:underline;text-underline-offset:3px}
+.orbit-credit svg{width:15px;height:15px;flex:none}
+@media(max-width:700px){.orbit-credit{padding-top:12px;line-height:1.5}}
 </style>
 </head>
 <body>
@@ -420,7 +427,7 @@ nav.fixed-nav:not(.scrolled){background:linear-gradient(135deg,rgba(49,79,96,.94
   <a class="logo" href="#inicio">Diego Felipe<small>Arquitetura</small></a>
   <span>Brasília · DF</span>
   <span>© <span id="yr">2026</span> Diego Felipe | Arquitetura</span>
-<div class="legal-links" aria-label="Informações legais"><a href="#privacidade" data-legal="privacidade">Privacidade</a><a href="#termos" data-legal="termos">Termos de uso</a><a href="#cookies" data-legal="cookies">Cookies</a><a href="#contratacao" data-legal="contratacao">Contratação e cancelamento</a><a href="#acessibilidade" data-legal="acessibilidade">Acessibilidade</a></div></footer>
+<div class="legal-links" aria-label="Informações legais"><a href="#privacidade" data-legal="privacidade">Privacidade</a><a href="#termos" data-legal="termos">Termos de uso</a><a href="#cookies" data-legal="cookies">Cookies</a><a href="#contratacao" data-legal="contratacao">Contratação e cancelamento</a><a href="#acessibilidade" data-legal="acessibilidade">Acessibilidade</a></div><div class="orbit-credit"><span>Desenvolvido por</span><a href="https://orbitweboficial.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Orbit Web — conheça nosso trabalho de desenvolvimento de sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-40 12 12)"/></svg>Orbit Web <span aria-hidden="true">↗</span></a><span>· Quer um site assim?</span></div></footer>
 </div>
 
 <a class="wa-fab wa-link" aria-label="Falar no WhatsApp" href="#contato"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.6 1.4c7 0 12.6-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.800 10.200 5.200 16 5.200s10.600 4.600 10.600 10.300S21.800 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500 2.400 3.700 5.800 5.100c2.100.9 2.900.9 4 .8.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600l-.5-.3z"/></svg></a>
