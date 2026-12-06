@@ -230,6 +230,24 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
 
 /* Manter o alinhamento do nome e da fachada em qualquer largura. */
 @media(min-width:1450px){.stage{aspect-ratio:1440/1000}.stage img{object-fit:cover}}
+
+/* Orbit Web — materialidade visual, inspirada em papel, feltro, vidro e desenho técnico. */
+:root{
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+ --contours:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Cg fill='none' stroke='%23a28a70' stroke-opacity='.17' stroke-width='1'%3E%3Cpath d='M-60 225Q60 80 160 150T480 35M-60 245Q60 100 160 170T480 55M-60 265Q60 120 160 190T480 75M-60 285Q60 140 160 210T480 95M-60 305Q60 160 160 230T480 115M-60 325Q60 180 160 250T480 135M-60 345Q60 200 160 270T480 155M-60 365Q60 220 160 290T480 175'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{background-image:var(--grain),linear-gradient(125deg,#d7d4ca,#c5c1b5);background-size:180px 180px,cover}
+#sobre,#projetos,#contato,footer{background-image:var(--grain),radial-gradient(ellipse at 8% 0%,#fff9 0%,transparent 60%),linear-gradient(145deg,#f0eee6,#e5e1d6);background-size:180px 180px,auto,auto}
+#atuacao{background-image:var(--contours),var(--grain),linear-gradient(140deg,#eae7de,#dcd8cb);background-position:right top,left top,center;background-repeat:no-repeat,repeat,no-repeat;background-size:min(70%,780px) auto,180px 180px,cover}
+#filmes{background-image:var(--grain),radial-gradient(ellipse at 50% 0%,#66513a66,transparent 62%),linear-gradient(160deg,#24271e,#171a14);background-size:180px 180px,auto,auto}
+#pastas{background-image:radial-gradient(circle,#d4c5a31f 1px,transparent 1.3px),var(--grain),radial-gradient(ellipse at 50% 45%,#77735733,transparent 70%),linear-gradient(150deg,#282b21,#1a1c16);background-size:22px 22px,180px 180px,auto,auto}
+#processo{background-image:linear-gradient(#d5bc9910 1px,transparent 1px),linear-gradient(90deg,#d5bc9910 1px,transparent 1px),var(--grain),linear-gradient(125deg,#292c22,#191b16);background-size:48px 48px,48px 48px,180px 180px,auto}
+#contato{background-image:var(--contours),var(--grain),linear-gradient(135deg,#f0eee6,#ded9cb);background-repeat:no-repeat,repeat,no-repeat;background-position:right bottom,center,center;background-size:min(65%,700px) auto,180px 180px,cover}
+nav.fixed-nav:not(.scrolled){background-image:linear-gradient(115deg,#a6c8db35,#345f7988),repeating-linear-gradient(90deg,#ffffff09 0px,#ffffff09 1px,transparent 2px,transparent 9px);background-color:#537f95a6}
+nav.fixed-nav.scrolled{background-image:linear-gradient(120deg,#ffffff10,transparent 60%),repeating-linear-gradient(90deg,#ffffff06 0px,#ffffff06 1px,transparent 2px,transparent 9px);background-color:#1d1f17dc}
+.step{background-image:var(--grain),radial-gradient(ellipse at 0% 0%,#b38e5c15,transparent 70%);background-size:180px 180px,auto}
+#brief input:not([type=radio]),#brief textarea{background-image:linear-gradient(135deg,#ffffff55,transparent)}
+@media(max-width:700px){#atuacao,#contato{background-size:95% auto,180px 180px,cover}#processo{background-size:32px 32px,32px 32px,180px 180px,auto}}
 </style>
 </head>
 <body>
