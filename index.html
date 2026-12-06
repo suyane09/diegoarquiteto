@@ -195,6 +195,29 @@ nav.fixed-nav{position:fixed;z-index:1000;top:30px;left:50%;right:auto;width:cal
 nav.fixed-nav .btn i svg{stroke:#fff}
 nav.fixed-nav.scrolled{background:rgba(29,31,23,.86);border-color:rgba(255,255,255,.22)}
 @media(max-width:600px){nav.fixed-nav{top:16px;width:calc(100% - 32px);max-width:none;left:50%;right:auto}}
+
+/* Responsive layout and flush top navigation */
+:root{--page-gap:clamp(8px,1.2vw,20px);--nav-height:72px}
+html{scroll-padding-top:calc(var(--nav-height) + 12px)}
+body{padding:var(--page-gap);padding-top:calc(var(--nav-height) + 8px)}
+.wrap{width:100%;max-width:1800px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.wrap>*{min-width:0}
+nav.fixed-nav{top:0;left:50%;right:auto;bottom:auto;width:100%;max-width:none;min-height:var(--nav-height);padding:8px clamp(14px,3vw,44px);border-radius:0 0 22px 22px;background:rgba(29,31,23,.87);gap:clamp(8px,1.4vw,22px);transform:translateX(-50%);box-shadow:0 5px 25px #0002}
+nav.fixed-nav:not(.scrolled){background:rgba(47,80,95,.80)}
+nav.fixed-nav .links{gap:clamp(12px,1.65vw,28px);margin-right:0;white-space:nowrap}
+nav.fixed-nav .logo{flex:none;white-space:nowrap}
+nav.fixed-nav .btn{flex:none;white-space:nowrap}
+.bar{z-index:1100}
+.stage{margin-top:0}
+.about>*,.lead>*,.steps-head>*,.areas>*,.reels>*,.values>*,.two>*{min-width:0}
+fieldset{min-width:0}
+.btn i{flex-shrink:0}
+.nav-toggle{display:none;background:transparent;color:#fff;border:1px solid #ffffff60;border-radius:50%;width:40px;height:40px;flex:none;cursor:pointer;font-size:21px;line-height:1}
+@media(min-width:1450px){.stage{aspect-ratio:1440/880}.stage img{object-fit:fill}}
+@media(min-width:701px) and (max-width:1200px){.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--dark)}.stage{grid-column:1/-1}.shade{display:none}.tag,.cta,.float{position:relative;inset:auto;width:auto;margin:0;animation:none}.tag{grid-column:1/-1;padding:24px 28px 12px}.tag h1{max-width:28ch}.cta{padding:12px 28px 24px;align-self:center}.float{padding:12px 20px 24px;justify-content:flex-end;flex-wrap:wrap;align-items:center}.float div{animation:none}}
+@media(max-width:1000px){nav.fixed-nav .links{display:none;position:absolute;top:100%;left:8px;right:8px;margin:4px 0 0;padding:14px;background:#1d1f17f5;border:1px solid #ffffff30;border-radius:16px;flex-direction:column;gap:0;white-space:normal;box-shadow:0 12px 30px #0003}nav.fixed-nav.open .links{display:flex}.links a{padding:12px 14px;border-radius:8px}.nav-toggle{display:grid;place-items:center;margin-left:auto}}
+@media(max-width:700px){:root{--nav-height:64px}.stage{margin-top:0}.hero{background:var(--dark)}.tag h1{font-size:clamp(26px,7vw,34px)}.pad{padding:clamp(16px,5vw,32px)}.cta .btn{max-width:100%;line-height:1.2}.float{grid-template-columns:repeat(3,minmax(0,1fr))}.float b{font-size:clamp(11px,3.3vw,15px);white-space:normal}.pf-row{gap:30px 12px;margin-top:95px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.wa-fab{width:50px;height:50px;right:10px;bottom:10px}}
+@media(max-width:380px){nav.fixed-nav{padding:7px 9px;gap:6px}nav.fixed-nav .logo{font-size:10px;letter-spacing:.1em}nav.fixed-nav .logo small{font-size:8px;letter-spacing:.18em}nav.fixed-nav .btn{font-size:11px;padding:4px 4px 4px 9px;gap:6px}nav.fixed-nav .btn i{width:27px;height:27px}.nav-toggle{width:32px;height:32px;font-size:18px}.float{padding-inline:8px;gap:4px}.gal{grid-auto-rows:120px}}
 </style>
 </head>
 <body>
@@ -204,7 +227,7 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.86);border-color:rgba(255,255,2
 <!-- HERO -->
 <nav class="glass fixed-nav">
     <a class="logo" href="#inicio">Diego Felipe<small>Arquitetura</small></a>
-    <div class="links"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#filmes">Filmes</a><a href="#projetos">Projetos</a><a href="#pastas">Pastas</a><a href="#processo">Processo</a></div>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button><div class="links" id="nav-links"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#filmes">Filmes</a><a href="#projetos">Projetos</a><a href="#pastas">Pastas</a><a href="#processo">Processo</a></div>
     <a class="btn wa-link" href="#contato">Orçamento<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
   </nav>
 <header class="panel hero" id="inicio">
@@ -420,5 +443,5 @@ f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
 </script>
 <script src="js/pastas.js"></script>
 <script>(()=>{const nav=document.querySelector('nav.fixed-nav');if(!nav)return;const sync=()=>nav.classList.toggle('scrolled',window.scrollY>32);window.addEventListener('scroll',sync,{passive:true});sync();})();</script>
-</body>
+<script>(()=>{const n=document.querySelector('.fixed-nav'),b=n?.querySelector('.nav-toggle');if(!b)return;const close=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')};b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!n.contains(e.target))close()});})();</script></body>
 </html>
