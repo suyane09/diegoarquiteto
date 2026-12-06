@@ -231,10 +231,31 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
 /* Manter o alinhamento do nome e da fachada em qualquer largura. */
 @media(min-width:1450px){.stage{aspect-ratio:1440/1000}.stage img{object-fit:cover}}
 
+
+/* Transparência e acessibilidade */
+.skip-link{position:fixed;top:4px;left:8px;z-index:2000;padding:12px 18px;background:#fff;color:#161512;border-radius:10px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #9a6238;outline-offset:4px}
+.dark :focus-visible,nav :focus-visible{outline-color:#ffd9b8}
+.legal-links{display:flex;gap:10px 18px;flex-wrap:wrap;width:100%;border-top:1px solid var(--line);padding-top:14px}
+.legal-links a{text-decoration:underline;text-underline-offset:3px;color:#413e37}
+.legal-dialog{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(20px,4vw,38px);width:min(720px,94vw);max-height:85vh;box-shadow:0 20px 80px #0005}
+.legal-dialog h2{font-size:clamp(28px,5vw,40px);margin:0 0 18px}
+.legal-dialog h3{font-size:22px;margin:18px 0 6px}
+.legal-dialog p{max-width:none;color:#413e37;margin:8px 0}
+.legal-dialog a,.form-privacy a{text-decoration:underline;text-underline-offset:3px}
+.legal-close{float:right;border:1px solid #777;background:#fff;color:#161512;border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
+.form-privacy{font-size:14px;color:#413e37;max-width:none}
+#brief .privacy-check{display:flex;gap:10px;align-items:flex-start;color:#413e37;font-size:14px}
+#brief .privacy-check input{appearance:auto;width:20px;height:20px;flex:none;margin:2px 0 0;padding:0;accent-color:#1d1f17}
+#out:focus{outline:2px solid var(--wood);outline-offset:3px}
+nav.fixed-nav .links a{color:#fff;opacity:1}
+nav.fixed-nav:not(.scrolled){background:linear-gradient(135deg,rgba(49,79,96,.94),rgba(35,77,99,.93))}
+@media(max-width:700px){.legal-links{gap:12px}.legal-dialog{max-height:85dvh}}
 </style>
 </head>
 <body>
-<div class="bar" id="bar"></div>
+<a class="skip-link" href="#sobre">Pular para o conteúdo</a><div class="bar" id="bar" aria-hidden="true"></div>
 <div class="wrap">
 
 <!-- HERO -->
@@ -267,7 +288,7 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
 </header>
 
 <!-- SOBRE -->
-<section class="panel pad" id="sobre">
+<section class="panel pad" id="sobre" tabindex="-1">
   <div class="about">
     <figure class="portrait rv">
       <img src="img/retrato1.webp" alt="Diego Felipe, arquiteto, sentado em poltrona de madeira consultando um livro de projetos" loading="lazy">
@@ -295,9 +316,9 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
     <p class="rv" style="--d:.1s">Três frentes que se conectam em um único olhar de projeto.</p>
   </div>
   <div class="areas">
-    <article class="area rv"><img src="img/garagem.webp" alt="" loading="lazy"><span class="n">01</span><div class="in"><small>Casas e fachadas</small><h3>Arquitetura residencial</h3><p>Projetos novos e reformas com identidade, conforto e integração ao paisagismo.</p></div></article>
-    <article class="area rv" style="--d:.1s"><img src="img/sala.webp" alt="" loading="lazy"><span class="n">02</span><div class="in"><small>Ambientes</small><h3>Interiores</h3><p>Estar, jantar e suítes com mobiliário, iluminação e materiais coerentes entre si.</p></div></article>
-    <article class="area rv" style="--d:.2s"><img src="img/poster2.webp" alt="" loading="lazy"><span class="n">03</span><div class="in"><small>Visualização</small><h3>Projeto em 3D e vídeo</h3><p>Passeios virtuais para aprovar cada decisão antes da obra começar.</p></div></article>
+    <article class="area rv"><img src="img/garagem.webp" alt="Garagem com madeira, pedra e paisagismo tropical" loading="lazy"><span class="n">01</span><div class="in"><small>Casas e fachadas</small><h3>Arquitetura residencial</h3><p>Projetos novos e reformas com identidade, conforto e integração ao paisagismo.</p></div></article>
+    <article class="area rv" style="--d:.1s"><img src="img/sala.webp" alt="Sala de estar com mobiliário claro e iluminação natural" loading="lazy"><span class="n">02</span><div class="in"><small>Ambientes</small><h3>Interiores</h3><p>Estar, jantar e suítes com mobiliário, iluminação e materiais coerentes entre si.</p></div></article>
+    <article class="area rv" style="--d:.2s"><img src="img/poster2.webp" alt="Prévia de apresentação virtual de projeto arquitetônico" loading="lazy"><span class="n">03</span><div class="in"><small>Visualização</small><h3>Projeto em 3D e vídeo</h3><p>Passeios virtuais para aprovar cada decisão antes da obra começar.</p></div></article>
   </div>
 </section>
 
@@ -310,11 +331,11 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
   </div>
   <div class="reels">
     <figure class="reel rv">
-      <div class="player"><video src="img/video1.mp4" poster="img/poster1.webp" playsinline preload="none" loop controlslist="nodownload"></video><button class="play" aria-label="Reproduzir vídeo: Passeio interno"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>
+      <div class="player"><video aria-label="Passeio virtual pelo interior" src="img/video1.mp4" poster="img/poster1.webp" playsinline preload="none" loop controlslist="nodownload"></video><button class="play" aria-label="Reproduzir vídeo: Passeio interno"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>
       <figcaption><h3>Passeio interno</h3><p>Estar, jantar e varanda integrados ao jardim.</p></figcaption>
     </figure>
     <figure class="reel rv" style="--d:.12s">
-      <div class="player"><video src="img/video2.mp4" poster="img/poster2.webp" playsinline preload="none" loop controlslist="nodownload"></video><button class="play" aria-label="Reproduzir vídeo: Casa KM, Lago Sul"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>
+      <div class="player"><video aria-label="Passeio virtual pela Casa KM" src="img/video2.mp4" poster="img/poster2.webp" playsinline preload="none" loop controlslist="nodownload"></video><button class="play" aria-label="Reproduzir vídeo: Casa KM, Lago Sul"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>
       <figcaption><h3>Casa KM · Lago Sul</h3><p>Volumes, beirais e áreas de lazer em Brasília.</p></figcaption>
     </figure>
   </div>
@@ -375,14 +396,16 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
           </div>
         </fieldset>
         <div class="two">
-          <label>Seu nome<input name="nome" autocomplete="name" required></label>
-          <label>Bairro ou cidade do terreno<input name="local" placeholder="Ex.: Lago Sul, Brasília"></label>
+          <label>Seu nome<input name="nome" autocomplete="name" maxlength="100" required></label>
+          <label>Bairro ou cidade do terreno<input name="local" maxlength="150" placeholder="Ex.: Lago Sul, Brasília"></label>
         </div>
-        <label>Conte sobre o projeto<textarea name="msg" rows="4" placeholder="Metragem, ideias, prazo, referências..."></textarea></label>
-        <button class="btn solid" type="submit">Preparar mensagem<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></button>
+        <label>Conte sobre o projeto<textarea name="msg" maxlength="1500" rows="4" placeholder="Metragem, ideias, prazo, referências..."></textarea></label>
+        <p class="form-privacy">Os dados são usados para preparar sua solicitação de orçamento no próprio navegador. Não informe documentos, dados de saúde ou outros dados sensíveis. O envio depende de sua ação. Leia a <a href="#privacidade" data-legal="privacidade">Política de Privacidade</a>.</p>
+<label class="privacy-check"><input type="checkbox" name="ciencia" required><span>Li o aviso de privacidade e desejo preparar minha solicitação de contato.</span></label>
+<button class="btn solid" type="submit">Preparar mensagem<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></button>
       </form>
-      <div id="out" hidden>
-        <p id="msg"></p>
+      <div id="out" tabindex="-1" role="region" aria-label="Mensagem preparada" hidden>
+        <p id="msg" aria-live="polite"></p><p id="contact-status" class="form-privacy" role="status" hidden>O canal de WhatsApp deste site ainda está em configuração. Você pode copiar a mensagem, mas não enviá-la diretamente por aqui.</p>
         <div class="row"><a id="send" class="btn solid" target="_blank" rel="noopener">Enviar no WhatsApp<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a><button class="btn" id="copy" type="button">Copiar texto</button></div>
       </div>
     </div>
@@ -397,10 +420,10 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
   <a class="logo" href="#inicio">Diego Felipe<small>Arquitetura</small></a>
   <span>Brasília · DF</span>
   <span>© <span id="yr">2026</span> Diego Felipe | Arquitetura</span>
-</footer>
+<div class="legal-links" aria-label="Informações legais"><a href="#privacidade" data-legal="privacidade">Privacidade</a><a href="#termos" data-legal="termos">Termos de uso</a><a href="#cookies" data-legal="cookies">Cookies</a><a href="#contratacao" data-legal="contratacao">Contratação e cancelamento</a><a href="#acessibilidade" data-legal="acessibilidade">Acessibilidade</a></div></footer>
 </div>
 
-<a class="wa-fab wa-link" aria-label="Falar no WhatsApp" href="#contato"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.6 1.4c7 0 12.6-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.800 10.200 5.200 16 5.200s10.600 4.600 10.600 10.300S21.800 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500 2.400 3.700 5.800 5.100c2.100.9 2.900.9 4 .8.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600l-.5-.3z"/></svg></a>
+<a class="wa-fab wa-link" aria-label="Ir para contato" href="#contato"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.6 1.4c7 0 12.6-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.800 10.200 5.200 16 5.200s10.600 4.600 10.600 10.300S21.800 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500 2.400 3.700 5.800 5.100c2.100.9 2.900.9 4 .8.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600l-.5-.3z"/></svg></a>
 
 <dialog id="lb" aria-label="Imagem ampliada">
   <img id="lbimg" alt="">
@@ -450,11 +473,15 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 const f=document.getElementById('brief'),out=document.getElementById('out');
 f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
   const t=`Olá, Diego! Meu nome é ${d.get('nome')}.\nTenho interesse em: ${d.get('tipo')}.`+(d.get('local')?`\nLocal: ${d.get('local')}.`:'')+(d.get('msg')?`\n${d.get('msg')}`:'');
-  document.getElementById('msg').textContent=t;document.getElementById('send').href=wa(t);out.hidden=false;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  document.getElementById('msg').textContent=t;const send=document.getElementById('send');send.hidden=!WHATS;if(WHATS)send.href=wa(t);document.getElementById('contact-status').hidden=!!WHATS;out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({behavior:'smooth',block:'nearest'});
   document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Copiado!'}catch(_){}};
 });
 </script>
 <script src="js/pastas.js"></script>
 <script>(()=>{const nav=document.querySelector('nav.fixed-nav');if(!nav)return;const sync=()=>nav.classList.toggle('scrolled',window.scrollY>32);window.addEventListener('scroll',sync,{passive:true});sync();})();</script>
-<script>(()=>{const n=document.querySelector('.fixed-nav'),b=n?.querySelector('.nav-toggle');if(!b)return;const close=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')};b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!n.contains(e.target))close()});})();</script></body>
+<script>(()=>{const n=document.querySelector('.fixed-nav'),b=n?.querySelector('.nav-toggle');if(!b)return;const close=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')};b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!n.contains(e.target))close()});})();</script><dialog id="privacidade" class="legal-dialog" aria-labelledby="privacidade-title"><button type="button" class="legal-close" data-close-legal>Fechar</button><h2 id="privacidade-title">Política de Privacidade</h2><p>Esta página apresenta o portfólio Diego Felipe | Arquitetura, Brasília – DF. Aviso atualizado em 6 de dezembro de 2026.</p><h3>Dados e finalidades</h3><p>O formulário solicita nome, tipo de projeto e, opcionalmente, localização aproximada e descrição. A mensagem é preparada no navegador para facilitar uma solicitação de orçamento. O site não possui banco de dados de formulários nem realiza envio automático. Ao copiar a mensagem, ela é colocada na área de transferência do dispositivo.</p><p>Se o canal de WhatsApp estiver habilitado e você escolher abrir o serviço, os dados da mensagem passam ao ambiente do WhatsApp/Meta, sujeito à sua política de privacidade. O envio efetivo depende de você. A hospedagem Vercel pode processar dados técnicos, como endereço IP e registros de acesso, para operação e segurança, inclusive fora do Brasil.</p><h3>Base legal e retenção</h3><p>O atendimento de uma solicitação de orçamento pode envolver procedimentos preliminares a contrato a pedido do titular; registros técnicos podem ser necessários à segurança e à operação, observadas as bases legais aplicáveis. A página não armazena o formulário de forma persistente. Prazos de retenção de registros da hospedagem e de eventuais conversas dependem dos respectivos responsáveis e das obrigações legais aplicáveis.</p><h3>Seus direitos</h3><p>A LGPD prevê direitos como confirmação de tratamento, acesso, correção, eliminação quando cabível, informação sobre compartilhamento e revogação de consentimento quando essa for a base utilizada. O canal específico para solicitações de privacidade ainda depende de confirmação do responsável pelo portfólio. Consulte também a <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD</a>.</p></dialog>
+<dialog id="termos" class="legal-dialog" aria-labelledby="termos-title"><button type="button" class="legal-close" data-close-legal>Fechar</button><h2 id="termos-title">Termos de uso</h2><p>Este portfólio tem finalidade informativa e apresenta serviços de arquitetura, interiores e visualização de projetos. A consulta não constitui contratação, orçamento definitivo nem garantia de resultado.</p><p>Escopo, honorários, prazos e responsabilidades deverão ser acordados em proposta ou contrato próprio, observadas as normas profissionais e os direitos legais do consumidor.</p><p>Imagens, vídeos, textos e marcas podem estar sujeitos a direitos de seus respectivos titulares. A disponibilização nesta página não concede autorização de reprodução ou exploração comercial.</p><p>Links externos estão sujeitos aos termos de seus operadores. Nenhuma disposição deste aviso exclui direitos ou responsabilidades previstos em lei.</p></dialog>
+<dialog id="cookies" class="legal-dialog" aria-labelledby="cookies-title"><button type="button" class="legal-close" data-close-legal>Fechar</button><h2 id="cookies-title">Política e aviso de cookies</h2><p>Na versão atual, o código deste site não instala cookies de publicidade, analytics ou personalização, nem armazena escolhas em localStorage. Não há rastreamento de marketing implementado.</p><p>A infraestrutura de hospedagem pode empregar mecanismos técnicos necessários à operação e à segurança. Serviços externos, como WhatsApp, podem usar cookies ou tecnologias próprias quando acessados. Consulte suas respectivas políticas.</p><p>Não há banner de aceitação de rastreadores porque não foram identificados rastreadores opcionais no código. Caso sejam acrescentados, este aviso deverá ser atualizado e o mecanismo de consentimento e rejeição deverá ser implementado antes de sua ativação, conforme aplicável.</p></dialog>
+<dialog id="contratacao" class="legal-dialog" aria-labelledby="contratacao-title"><button type="button" class="legal-close" data-close-legal>Fechar</button><h2 id="contratacao-title">Contratação, cancelamento e reembolso</h2><p>Este site não possui carrinho, checkout, cobrança ou contratação automática. Preparar ou enviar uma solicitação de orçamento não gera obrigação de pagamento.</p><p>Em eventual contratação, condições de pagamento, cancelamento e restituição devem constar da proposta ou contrato aprovado pelas partes, respeitados os direitos legais aplicáveis, inclusive o direito de arrependimento quando previsto no Código de Defesa do Consumidor. Não há política comercial específica de reembolso confirmada para divulgação nesta página.</p></dialog>
+<dialog id="acessibilidade" class="legal-dialog" aria-labelledby="acessibilidade-title"><button type="button" class="legal-close" data-close-legal>Fechar</button><h2 id="acessibilidade-title">Acessibilidade</h2><p>O site inclui navegação por teclado, indicação de foco, texto alternativo em imagens informativas, formulários com rótulos, controle de movimento reduzido e adaptação a diferentes larguras de tela.</p><p>Essas medidas não constituem certificação de conformidade com WCAG. O conteúdo audiovisual e os componentes interativos ainda precisam de avaliação manual, incluindo legendas ou descrição quando aplicáveis.</p></dialog><script>(()=>{document.querySelectorAll('[data-legal]').forEach(a=>a.addEventListener('click',e=>{const d=document.getElementById(a.dataset.legal);if(!d)return;e.preventDefault();d.showModal()}));document.querySelectorAll('[data-close-legal]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));})();</script></body>
 </html>
