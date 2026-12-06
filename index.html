@@ -227,6 +227,9 @@ nav.fixed-nav{top:var(--nav-offset);width:calc(100% - 2 * var(--page-gap));max-w
 nav.fixed-nav:not(.scrolled){background:linear-gradient(135deg,rgba(110,148,168,.86),rgba(51,103,130,.82))}
 nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
 @media(max-width:700px){:root{--nav-offset:6px}nav.fixed-nav{width:calc(100% - 12px);border-radius:99px}}
+
+/* Manter o alinhamento do nome e da fachada em qualquer largura. */
+@media(min-width:1450px){.stage{aspect-ratio:1440/1000}.stage img{object-fit:cover}}
 </style>
 </head>
 <body>
@@ -244,7 +247,7 @@ nav.fixed-nav.scrolled{background:rgba(29,31,23,.83)}
     <img src="img/bg.webp" alt="" aria-hidden="true">
     <svg class="name" viewBox="0 0 1440 1000" aria-hidden="true" preserveAspectRatio="none">
       <defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs>
-      <text x="60" y="390" textLength="1320" lengthAdjust="spacingAndGlyphs">DIEGO FELIPE</text>
+      <text x="60" y="345" textLength="1320" lengthAdjust="spacingAndGlyphs">DIEGO FELIPE</text>
     </svg>
     <img class="house" src="img/fg.webp" alt="Residência contemporânea com ripado de madeira, pedra e paisagismo tropical em Brasília" fetchpriority="high">
   </div>
